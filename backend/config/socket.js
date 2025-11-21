@@ -22,7 +22,7 @@ const inicializarSocket = (server) => {
         }
 
         try {
-            const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret_key');
+            const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret_key_default_change_in_production');
             socket.userId = decoded.id;
             socket.email = decoded.email;
             next();
