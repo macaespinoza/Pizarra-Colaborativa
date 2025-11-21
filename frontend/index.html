@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizarra Colaborativa</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Pantalla de Login -->
+  <div id="login-screen" class="screen active">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <h1>📋 Pizarra Colaborativa</h1>
+          <p>Organiza tus ideas en tiempo real</p>
+        </div>
+        
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Iniciar Sesión</button>
+          <button class="tab" data-tab="register">Registrarse</button>
+        </div>
+
+        <!-- Formulario de Login -->
+        <form id="login-form" class="auth-form active">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Contraseña</label>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+          <div id="login-error" class="error-message"></div>
+        </form>
+
+        <!-- Formulario de Registro -->
+        <form id="register-form" class="auth-form">
+          <div class="form-group">
+            <label for="register-name">Nombre</label>
+            <input type="text" id="register-name" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="register-email">Email</label>
+            <input type="email" id="register-email" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="register-password">Contraseña</label>
+            <input type="password" id="register-password" placeholder="Mínimo 6 caracteres" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Crear Cuenta</button>
+          <div id="register-error" class="error-message"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pantalla de Pizarras -->
+  <div id="boards-screen" class="screen">
+    <nav class="navbar">
+      <div class="navbar-content">
+        <h1>📋 Mis Pizarras</h1>
+        <div class="navbar-actions">
+          <span id="user-name" class="user-name"></span>
+          <button id="logout-btn" class="btn btn-secondary">Cerrar Sesión</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="boards-header">
+        <button id="create-board-btn" class="btn btn-primary">+ Nueva Pizarra</button>
+      </div>
+
+      <div id="boards-grid" class="boards-grid">
+        <!-- Las pizarras se cargarán aquí dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Pantalla de Pizarra Individual -->
+  <div id="board-screen" class="screen">
+    <nav class="navbar">
+      <div class="navbar-content">
+        <button id="back-to-boards" class="btn btn-secondary">← Volver</button>
+        <h1 id="board-title"></h1>
+        <div class="navbar-actions">
+          <button id="add-note-btn" class="btn btn-primary">+ Nueva Nota</button>
+        </div>
+      </div>
+    </nav>
+
+    <div id="canvas" class="canvas">
+      <!-- Las notas se cargarán aquí dinámicamente -->
+    </div>
+  </div>
+
+  <!-- Modal para crear pizarra -->
+  <div id="create-board-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Nueva Pizarra</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="create-board-form">
+        <div class="form-group">
+          <label for="board-name">Nombre de la pizarra</label>
+          <input type="text" id="board-name" placeholder="Ej: Proyecto 2024" required>
+        </div>
+        <div class="form-group">
+          <label for="board-description">Descripción (opcional)</label>
+          <textarea id="board-description" rows="3" placeholder="Describe tu pizarra..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Crear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para crear nota -->
+  <div id="create-note-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Nueva Nota</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="create-note-form">
+        <div class="form-group">
+          <label for="note-title">Título</label>
+          <input type="text" id="note-title" placeholder="Título de la nota" required>
+        </div>
+        <div class="form-group">
+          <label for="note-content">Contenido</label>
+          <textarea id="note-content" rows="4" placeholder="Escribe aquí..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="note-color">Color</label>
+          <div class="color-picker">
+            <input type="radio" name="note-color" value="#FFEB3B" id="color-yellow" checked>
+            <label for="color-yellow" class="color-option" style="background: #FFEB3B;"></label>
+            
+            <input type="radio" name="note-color" value="#FF9800" id="color-orange">
+            <label for="color-orange" class="color-option" style="background: #FF9800;"></label>
+            
+            <input type="radio" name="note-color" value="#E91E63" id="color-pink">
+            <label for="color-pink" class="color-option" style="background: #E91E63;"></label>
+            
+            <input type="radio" name="note-color" value="#9C27B0" id="color-purple">
+            <label for="color-purple" class="color-option" style="background: #9C27B0;"></label>
+            
+            <input type="radio" name="note-color" value="#2196F3" id="color-blue">
+            <label for="color-blue" class="color-option" style="background: #2196F3;"></label>
+            
+            <input type="radio" name="note-color" value="#4CAF50" id="color-green">
+            <label for="color-green" class="color-option" style="background: #4CAF50;"></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Crear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/socket.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/boards.js"></script>
+  <script src="js/notes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
